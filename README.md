@@ -1,18 +1,34 @@
-# Jokeuncle Sotto
+# Homebrew Sotto
 
-## How do I install these formulae?
+Homebrew tap for [Sotto](https://github.com/jokeuncle/sotto), a quiet desktop aphorism companion for macOS.
 
-`brew install jokeuncle/sotto/<formula>`
+## Install
 
-Or `brew tap jokeuncle/sotto` and then `brew install <formula>`.
+```sh
+brew tap jokeuncle/sotto
+brew install --cask sotto
+```
 
-Or, in a `brew bundle` `Brewfile`:
+Or install directly:
+
+```sh
+brew install --cask jokeuncle/sotto/sotto
+```
+
+## First Launch
+
+The cask clears quarantine automatically after install. If macOS still says Sotto is damaged, cannot be opened, or blocks the first launch, run:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Sotto.app
+open /Applications/Sotto.app
+```
+
+Only run this for a Sotto release you trust.
+
+## Brewfile
 
 ```ruby
 tap "jokeuncle/sotto"
-brew "<formula>"
+cask "sotto"
 ```
-
-## Documentation
-
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
